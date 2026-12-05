@@ -88,6 +88,15 @@ Write HTML, CSS, and client-side JavaScript with current web-platform features, 
 
 ## Workflow
 
+### Searching the codebase (Gortex)
+
+Use the **Gortex MCP** to search this repository. Do not use Grep, Glob, or other text search as the first (or only) way to find code.
+
+- Start a non-trivial task with `explore` (`operation: "task"`) and the user's question or task text.
+- Locate symbols, files, callers, and related code with `search`, `read`, `relations`, and `trace`.
+- Use the graph to find **where** logic lives, then `read` the symbol or file to confirm **how** it behaves. Do not act on a one-line summary alone.
+- If the Gortex MCP tools are missing, report a Gortex MCP integration failure and stop. Do not start a daemon or use a CLI/shell fallback.
+
 ### Decision documents
 
 For non-trivial or architectural choices (schema, auth, integrations, major refactors):
@@ -244,3 +253,31 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+<!-- gortex:communities:start -->
+## Community Skills
+
+| Area | Description | Explore |
+|------|-------------|---------|
+| Services 2 Dirs | 158 symbols | `analyze(operation:"communities", id:"community-25")` |
+| Components Crm 4 Dirs Home | 96 symbols | `analyze(operation:"communities", id:"community-7")` |
+| Components Crm 11 Dirs | 65 symbols | `analyze(operation:"communities", id:"community-3")` |
+| Src Lib 4 Dirs | 60 symbols | `analyze(operation:"communities", id:"community-1")` |
+| 12 Dirs | 59 symbols | `analyze(operation:"communities", id:"community-5")` |
+| Services 8 Dirs | 53 symbols | `analyze(operation:"communities", id:"community-24")` |
+| Components Crm 4 Dirs Leaddetail | 44 symbols | `analyze(operation:"communities", id:"community-2")` |
+| Db Schemas 1 Dirs Customer | 40 symbols | `analyze(operation:"communities", id:"community-13")` |
+| Lead Id 2 Dirs | 36 symbols | `analyze(operation:"communities", id:"community-22")` |
+| Db Schemas 1 Dirs Product | 34 symbols | `analyze(operation:"communities", id:"community-15")` |
+| 5 Dirs | 25 symbols | `analyze(operation:"communities", id:"community-19")` |
+| 1 Dirs Usecollection | 22 symbols | `analyze(operation:"communities", id:"community-6")` |
+| Db Schemas 1 Dirs Orderitem | 18 symbols | `analyze(operation:"communities", id:"community-23")` |
+| Src Lib 1 Dirs | 18 symbols | `analyze(operation:"communities", id:"community-20")` |
+| Db Schemas 1 Dirs Outbox | 14 symbols | `analyze(operation:"communities", id:"community-14")` |
+| Db Lockpublictablefrompostgrest | 12 symbols | `analyze(operation:"communities", id:"community-11")` |
+| 3 Dirs Getdb | 12 symbols | `analyze(operation:"communities", id:"community-8")` |
+| 2 Dirs Rethrowqueryerror | 11 symbols | `analyze(operation:"communities", id:"community-27")` |
+| 3 Dirs Upsert | 11 symbols | `analyze(operation:"communities", id:"community-17")` |
+| Api Lead 1 Dirs | 8 symbols | `analyze(operation:"communities", id:"community-21")` |
+
+<!-- gortex:communities:end -->
