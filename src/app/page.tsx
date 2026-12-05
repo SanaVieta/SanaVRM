@@ -105,7 +105,7 @@ export default function Home() {
               />
               <label
                 htmlFor="lead-search"
-                className="w-full max-w-[340px] text-[13px] font-semibold text-[#3E4D3A]"
+                className="w-full max-w-85 text-[13px] font-semibold text-[#3E4D3A]"
               >
                 Search leads
                 <Input
