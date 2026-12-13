@@ -10,16 +10,17 @@ description: "Work in the . +2 dirs · rethrowQueryError area — 11 symbols acr
 ## When to Use
 
 Use this skill when working on files in:
+
 - ``
 - `src/app/api/lead/import/route.ts`
 - `src/lib/services/service-utils.ts`
 
 ## Key Files
 
-| File | Symbols |
-|------|---------|
-| `` | match |
-| `src/app/api/lead/import/route.ts` | request, POST |
+| File                                | Symbols                                                                |
+| ----------------------------------- | ---------------------------------------------------------------------- |
+| ``                                  | match                                                                  |
+| `src/app/api/lead/import/route.ts`  | request, POST                                                          |
 | `src/lib/services/service-utils.ts` | stillReferenced, rethrowQueryError, column, error, uniqueMessages, ... |
 
 ## Connected Communities
@@ -36,4 +37,7 @@ analyze(operation:"communities", id:"community-27")
 explore(operation:"context", task:"understand . +2 dirs · rethrowQueryError", format:"gcx")
 ```
 
-_`format: "gcx"` returns the [GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27% fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or the Go `github.com/gortexhq/gcx-go` package decode either._
+_`format: "gcx"` returns the
+[GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27%
+fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or
+the Go `github.com/gortexhq/gcx-go` package decode either._

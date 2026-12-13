@@ -19,8 +19,9 @@ describe("importLeadsInBatches", () => {
   });
 
   it("posts each chunk and aggregates counts", async () => {
-    const rows = Array.from({ length: MAX_IMPORT_ROWS + 2 }, (_, index) =>
-      row(index),
+    const rows = Array.from(
+      { length: MAX_IMPORT_ROWS + 2 },
+      (_, index) => row(index),
     );
     const fetchMock = vi.fn(async (_url, init) => {
       const body = JSON.parse(String(init?.body)) as { rows: ImportRow[] };

@@ -10,14 +10,15 @@ description: "Work in the . +1 dirs · useCollection area — 22 symbols across 
 ## When to Use
 
 Use this skill when working on files in:
+
 - ``
 - `src/lib/crm-api.ts`
 
 ## Key Files
 
-| File | Symbols |
-|------|---------|
-| `` | addEventListener, removeEventListener |
+| File                 | Symbols                                             |
+| -------------------- | --------------------------------------------------- |
+| ``                   | addEventListener, removeEventListener               |
 | `src/lib/crm-api.ts` | loading, T, error, runIfVisible, controllerRef, ... |
 
 ## Entry Points
@@ -37,4 +38,7 @@ explore(operation:"context", task:"understand . +1 dirs · useCollection", forma
 relations(operation:"usages", target:{symbol:"src/lib/crm-api.ts::useCollection"}, format:"gcx")
 ```
 
-_`format: "gcx"` returns the [GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27% fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or the Go `github.com/gortexhq/gcx-go` package decode either._
+_`format: "gcx"` returns the
+[GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27%
+fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or
+the Go `github.com/gortexhq/gcx-go` package decode either._

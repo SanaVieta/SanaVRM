@@ -35,7 +35,7 @@ describe("PATCH /api/lead/[id]", () => {
       notes: null,
     });
     repo.merge.mockImplementation((target, input) =>
-      Object.assign(target, input),
+      Object.assign(target, input)
     );
     repo.save.mockImplementation(async (entity) => entity);
   });

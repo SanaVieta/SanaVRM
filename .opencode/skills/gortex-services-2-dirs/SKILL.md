@@ -10,6 +10,7 @@ description: "Work in the services +2 dirs area — 158 symbols across 11 files 
 ## When to Use
 
 Use this skill when working on files in:
+
 - ``
 - `src/lib/services/customer.services.ts`
 - `src/lib/services/inventory-level.services.ts`
@@ -24,19 +25,19 @@ Use this skill when working on files in:
 
 ## Key Files
 
-| File | Symbols |
-|------|---------|
-| `` | create |
-| `src/lib/services/customer.services.ts` | repo, id, getCustomerById, existing, input, ... |
+| File                                           | Symbols                                                                                                |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| ``                                             | create                                                                                                 |
+| `src/lib/services/customer.services.ts`        | repo, id, getCustomerById, existing, input, ...                                                        |
 | `src/lib/services/inventory-level.services.ts` | CreateInventoryLevelInput, getInventoryLevelById, repo, inventoryLevel, UpdateInventoryLevelInput, ... |
-| `src/lib/services/lead.services.ts` | listLeads, pagination, lead, repo, getLeadById, ... |
-| `src/lib/services/note.services.ts` | input, UpdateNoteInput, listNotes, note, assertNoteTarget, ... |
-| `src/lib/services/order-item.services.ts` | listOrderItems, repo, id, getOrderItemById, orderItem, ... |
-| `src/lib/services/order.services.ts` | repo, getOrderById, existing, repo, listOrders, ... |
-| `src/lib/services/outbox.services.ts` | pagination, input, id, updateOutboxEntry, repo, ... |
-| `src/lib/services/product.services.ts` | updateProduct, repo, pagination, id, id, ... |
-| `src/lib/services/service-utils.ts` | uniqueMessages, PaginationParams, offset, T, entity, ... |
-| `src/lib/validation/pagination.validation.ts` | CreatedAtSort |
+| `src/lib/services/lead.services.ts`            | listLeads, pagination, lead, repo, getLeadById, ...                                                    |
+| `src/lib/services/note.services.ts`            | input, UpdateNoteInput, listNotes, note, assertNoteTarget, ...                                         |
+| `src/lib/services/order-item.services.ts`      | listOrderItems, repo, id, getOrderItemById, orderItem, ...                                             |
+| `src/lib/services/order.services.ts`           | repo, getOrderById, existing, repo, listOrders, ...                                                    |
+| `src/lib/services/outbox.services.ts`          | pagination, input, id, updateOutboxEntry, repo, ...                                                    |
+| `src/lib/services/product.services.ts`         | updateProduct, repo, pagination, id, id, ...                                                           |
+| `src/lib/services/service-utils.ts`            | uniqueMessages, PaginationParams, offset, T, entity, ...                                               |
+| `src/lib/validation/pagination.validation.ts`  | CreatedAtSort                                                                                          |
 
 ## Entry Points
 
@@ -61,4 +62,7 @@ explore(operation:"context", task:"understand services +2 dirs", format:"gcx")
 relations(operation:"usages", target:{symbol:"src/lib/services/order-item.services.ts::updateOrderItem"}, format:"gcx")
 ```
 
-_`format: "gcx"` returns the [GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27% fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or the Go `github.com/gortexhq/gcx-go` package decode either._
+_`format: "gcx"` returns the
+[GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27%
+fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or
+the Go `github.com/gortexhq/gcx-go` package decode either._

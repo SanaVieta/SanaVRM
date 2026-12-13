@@ -56,10 +56,11 @@ export function parseLeadCsv(text: string): ImportRow[] {
     },
   );
   const firstError = parsed.errors[0];
-  if (firstError)
+  if (firstError) {
     throw new Error(
       `CSV row ${(firstError.row ?? 0) + 2}: ${firstError.message}`,
     );
+  }
   const missing = csvColumns.filter(
     (header) => !parsed.meta.fields?.includes(header),
   );
@@ -67,17 +68,20 @@ export function parseLeadCsv(text: string): ImportRow[] {
   if (!parsed.data.length) throw new Error("The CSV has no leads to import.");
   return parsed.data.map((row, index) => {
     const status = (row.Status ?? "").trim().toLowerCase();
-    if (!statuses.includes(status as LeadStatus))
+    if (!statuses.includes(status as LeadStatus)) {
       throw new Error(
         `Row ${index + 2}: status must be ${statuses.join(", ")}.`,
       );
+    }
     const email = (row.Email ?? "").trim();
-    if (email && !z.email().safeParse(email).success)
+    if (email && !z.email().safeParse(email).success) {
       throw new Error(`Row ${index + 2}: invalid email.`);
+    }
     const date = (row["Creation Date"] ?? "").trim();
     const createdAt = date ? new Date(date) : null;
-    if (createdAt && Number.isNaN(createdAt.getTime()))
+    if (createdAt && Number.isNaN(createdAt.getTime())) {
       throw new Error(`Row ${index + 2}: invalid creation date.`);
+    }
     return {
       ...splitName(row["Full Name"] ?? ""),
       phone: (row.Phone ?? "").trim() || null,

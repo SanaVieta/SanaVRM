@@ -17,8 +17,8 @@ import { Shell } from "@/components/crm/shell";
 import { Input } from "@/components/ui/input";
 import { useCollection } from "@/lib/crm-api";
 import {
-  type CustomerRecord,
   customerName,
+  type CustomerRecord,
   formatDate,
   formatMoney,
 } from "@/lib/crm-types";
@@ -26,8 +26,9 @@ import {
 const filters = ["All", "With orders", "No orders"];
 
 export default function CustomersPage() {
-  const { rows, loading, error, refresh } =
-    useCollection<CustomerRecord>("/api/customer");
+  const { rows, loading, error, refresh } = useCollection<CustomerRecord>(
+    "/api/customer",
+  );
   const [filter, setFilter] = useState("All");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -88,12 +89,11 @@ export default function CustomersPage() {
               <Filters
                 values={filters.map((label) => ({
                   label,
-                  count:
-                    label === "All"
-                      ? rows.length
-                      : label === "With orders"
-                        ? rows.filter(hasOrders).length
-                        : rows.filter((row) => !hasOrders(row)).length,
+                  count: label === "All"
+                    ? rows.length
+                    : label === "With orders"
+                    ? rows.filter(hasOrders).length
+                    : rows.filter((row) => !hasOrders(row)).length,
                 }))}
                 selected={filter}
                 onSelect={(value) => {

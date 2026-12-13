@@ -20,12 +20,12 @@ export async function POST(request: NextRequest) {
           for (const row of rows) {
             const existing = row.email
               ? await repo.findOne({
-                  where: {
-                    email: Raw((alias) => `lower(${alias}) = lower(:email)`, {
-                      email: row.email,
-                    }),
-                  },
-                })
+                where: {
+                  email: Raw((alias) => `lower(${alias}) = lower(:email)`, {
+                    email: row.email,
+                  }),
+                },
+              })
               : null;
             if (existing && duplicate === "skip") {
               skipped++;

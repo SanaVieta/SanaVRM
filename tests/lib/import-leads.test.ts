@@ -56,9 +56,8 @@ describe("lead CSV import", () => {
     expect(() => parseLeadCsv("Email\na@example.com")).toThrow(
       "Missing columns",
     );
-    expect(() =>
-      parseLeadCsv(`${header}A,,a@example.com,,,processed,\n`),
-    ).toThrow("status must be");
+    expect(() => parseLeadCsv(`${header}A,,a@example.com,,,processed,\n`))
+      .toThrow("status must be");
     expect(() => parseLeadCsv(`${header}A,,not-an-email,,,new,\n`)).toThrow(
       "invalid email",
     );

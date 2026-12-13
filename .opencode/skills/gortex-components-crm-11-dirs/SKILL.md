@@ -10,6 +10,7 @@ description: "Work in the components/crm +11 dirs area — 65 symbols across 15 
 ## When to Use
 
 Use this skill when working on files in:
+
 - ``
 - `src/app/api/customer/route.ts`
 - `src/app/api/inventory/route.ts`
@@ -28,23 +29,23 @@ Use this skill when working on files in:
 
 ## Key Files
 
-| File | Symbols |
-|------|---------|
-| `` | get, has, stringify |
-| `src/app/api/customer/route.ts` | req, body, params, GET, body |
-| `src/app/api/inventory/route.ts` | body, params, req, body, GET |
-| `src/app/api/lead/import/route.ts` | body |
-| `src/app/api/lead/route.ts` | GET, req, body, body, params |
-| `src/app/api/order/route.ts` | params, body, GET, body, req |
-| `src/app/api/outbox/route.ts` | body, GET, params, body, req |
-| `src/app/api/product/route.ts` | GET, params, body, req, body |
-| `src/components/crm/lead-detail.tsx` | cause, saveNote, event |
-| `src/components/crm/lead-dialogs.tsx` | cause, confirmDelete, cause, values, event, ... |
-| `src/lib/api-utils.ts` | error, request, getRequestBody, T |
-| `src/lib/crm-api.ts` | response, T, callApi, url, result, ... |
-| `tests/app/api/lead-import-route.test.ts` | importRequest, duplicate, rows |
-| `tests/lib/api-utils.test.ts` | response.body, body, createJsonRequest |
-| `tests/lib/crm-api.test.ts` | json |
+| File                                      | Symbols                                         |
+| ----------------------------------------- | ----------------------------------------------- |
+| ``                                        | get, has, stringify                             |
+| `src/app/api/customer/route.ts`           | req, body, params, GET, body                    |
+| `src/app/api/inventory/route.ts`          | body, params, req, body, GET                    |
+| `src/app/api/lead/import/route.ts`        | body                                            |
+| `src/app/api/lead/route.ts`               | GET, req, body, body, params                    |
+| `src/app/api/order/route.ts`              | params, body, GET, body, req                    |
+| `src/app/api/outbox/route.ts`             | body, GET, params, body, req                    |
+| `src/app/api/product/route.ts`            | GET, params, body, req, body                    |
+| `src/components/crm/lead-detail.tsx`      | cause, saveNote, event                          |
+| `src/components/crm/lead-dialogs.tsx`     | cause, confirmDelete, cause, values, event, ... |
+| `src/lib/api-utils.ts`                    | error, request, getRequestBody, T               |
+| `src/lib/crm-api.ts`                      | response, T, callApi, url, result, ...          |
+| `tests/app/api/lead-import-route.test.ts` | importRequest, duplicate, rows                  |
+| `tests/lib/api-utils.test.ts`             | response.body, body, createJsonRequest          |
+| `tests/lib/crm-api.test.ts`               | json                                            |
 
 ## Entry Points
 
@@ -68,4 +69,7 @@ explore(operation:"context", task:"understand components/crm +11 dirs", format:"
 relations(operation:"usages", target:{symbol:"src/components/crm/lead-dialogs.tsx::saveLead"}, format:"gcx")
 ```
 
-_`format: "gcx"` returns the [GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27% fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or the Go `github.com/gortexhq/gcx-go` package decode either._
+_`format: "gcx"` returns the
+[GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27%
+fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or
+the Go `github.com/gortexhq/gcx-go` package decode either._

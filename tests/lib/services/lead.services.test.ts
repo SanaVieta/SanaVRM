@@ -41,7 +41,7 @@ describe("lead services", () => {
     }));
     repo.save.mockImplementation(async (entity) => entity);
     repo.merge.mockImplementation((target, input) =>
-      Object.assign(target, input),
+      Object.assign(target, input)
     );
   });
 
@@ -81,15 +81,18 @@ describe("lead services", () => {
     ["customer_id", "Customer is already linked to another lead"],
     ["email", "A lead with this email already exists"],
     ["other_column", "Lead already exists"],
-  ])("returns 409 when update violates a unique constraint on %s", async (column, message) => {
-    repo.findOne.mockResolvedValue({ id, status: "new" });
-    repo.save.mockRejectedValue(uniqueViolation(column));
+  ])(
+    "returns 409 when update violates a unique constraint on %s",
+    async (column, message) => {
+      repo.findOne.mockResolvedValue({ id, status: "new" });
+      repo.save.mockRejectedValue(uniqueViolation(column));
 
-    await expect(updateLead(id, { notes: "x" })).rejects.toMatchObject({
-      statusCode: 409,
-      message,
-    });
-  });
+      await expect(updateLead(id, { notes: "x" })).rejects.toMatchObject({
+        statusCode: 409,
+        message,
+      });
+    },
+  );
 
   it("returns 409 when create violates a unique constraint", async () => {
     repo.save.mockRejectedValue(uniqueViolation("customer_id"));

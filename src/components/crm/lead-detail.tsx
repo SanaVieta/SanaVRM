@@ -21,8 +21,8 @@ import { callApi, readCollection } from "@/lib/crm-api";
 import {
   formatDate,
   formatMoney,
-  type LeadRecord,
   leadName,
+  type LeadRecord,
   type NoteRecord,
   type OrderRecord,
 } from "@/lib/crm-types";
@@ -39,7 +39,9 @@ function NoteItem({ note }: { note: NoteRecord }) {
         className="block w-full cursor-pointer text-left"
       >
         <span
-          className={`break-words whitespace-pre-wrap ${expanded ? "block" : "line-clamp-3"}`}
+          className={`break-words whitespace-pre-wrap ${
+            expanded ? "block" : "line-clamp-3"
+          }`}
         >
           {note.body}
         </span>
@@ -130,7 +132,9 @@ export function LeadDetail({ id }: { id: string }) {
         <>
           <PageHeader
             title={leadName(lead)}
-            description={`${lead.status} · Created ${formatDate(lead.createdAt)}`}
+            description={`${lead.status} · Created ${
+              formatDate(lead.createdAt)
+            }`}
             actions={
               <>
                 <Button
@@ -273,7 +277,8 @@ export function LeadDetail({ id }: { id: string }) {
                       required
                       maxLength={5000}
                       value={noteText}
-                      onChange={(event) => setNoteText(event.target.value)}
+                      onChange={(event) =>
+                        setNoteText(event.target.value)}
                       placeholder="Follow-ups, preferences, and context…"
                       className="min-h-24"
                     />

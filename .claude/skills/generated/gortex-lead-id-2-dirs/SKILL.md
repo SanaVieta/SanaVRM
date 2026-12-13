@@ -10,17 +10,18 @@ description: "Work in the lead/[id] +2 dirs area — 36 symbols across 3 files (
 ## When to Use
 
 Use this skill when working on files in:
+
 - `src/app/api/lead/[id]/route.ts`
 - `src/lib/db/schemas/lead.schema.ts`
 - `src/lib/services/lead.services.ts`
 
 ## Key Files
 
-| File | Symbols |
-|------|---------|
-| `src/app/api/lead/[id]/route.ts` | PATCH, id, request, body |
+| File                                | Symbols                                 |
+| ----------------------------------- | --------------------------------------- |
+| `src/app/api/lead/[id]/route.ts`    | PATCH, id, request, body                |
 | `src/lib/db/schemas/lead.schema.ts` | company, tags, city, createdAt, id, ... |
-| `src/lib/services/lead.services.ts` | repo, merged, input, saveLead, id, ... |
+| `src/lib/services/lead.services.ts` | repo, merged, input, saveLead, id, ...  |
 
 ## Connected Communities
 
@@ -35,4 +36,7 @@ analyze(operation:"communities", id:"community-22")
 explore(operation:"context", task:"understand lead/[id] +2 dirs", format:"gcx")
 ```
 
-_`format: "gcx"` returns the [GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27% fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or the Go `github.com/gortexhq/gcx-go` package decode either._
+_`format: "gcx"` returns the
+[GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27%
+fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or
+the Go `github.com/gortexhq/gcx-go` package decode either._

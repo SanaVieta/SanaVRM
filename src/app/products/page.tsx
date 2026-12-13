@@ -31,16 +31,17 @@ function inventory(product: ProductRecord) {
   const stock = !levels.length
     ? "Not tracked"
     : available <= 0
-      ? "Out of stock"
-      : threshold > 0 && available <= threshold
-        ? "Low stock"
-        : "In stock";
+    ? "Out of stock"
+    : threshold > 0 && available <= threshold
+    ? "Low stock"
+    : "In stock";
   return { available, onHand, committed, threshold, stock };
 }
 
 export default function ProductsPage() {
-  const { rows, loading, error, refresh } =
-    useCollection<ProductRecord>("/api/product");
+  const { rows, loading, error, refresh } = useCollection<ProductRecord>(
+    "/api/product",
+  );
   const [filter, setFilter] = useState("All");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -177,15 +178,13 @@ export default function ProductsPage() {
                           ))}
                         <td className="px-4 py-3">
                           <Pill
-                            tone={
-                              qty.stock === "Out of stock"
-                                ? "danger"
-                                : qty.stock === "Low stock"
-                                  ? "warning"
-                                  : qty.stock === "In stock"
-                                    ? "good"
-                                    : "neutral"
-                            }
+                            tone={qty.stock === "Out of stock"
+                              ? "danger"
+                              : qty.stock === "Low stock"
+                              ? "warning"
+                              : qty.stock === "In stock"
+                              ? "good"
+                              : "neutral"}
                           >
                             {qty.stock}
                           </Pill>

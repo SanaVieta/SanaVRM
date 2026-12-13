@@ -22,16 +22,17 @@ export function Shell({ children }: { children: ReactNode }) {
           className="flex gap-1 overflow-x-auto md:flex-col"
         >
           {routes.map(({ href, label, icon: Icon }) => {
-            const active =
-              href === "/"
-                ? pathname === "/" || pathname.startsWith("/leads/")
-                : pathname.startsWith(href);
+            const active = href === "/"
+              ? pathname === "/" || pathname.startsWith("/leads/")
+              : pathname.startsWith(href);
             return (
               <Link
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-11 shrink-0 items-center gap-3 rounded-[10px] px-3 text-[15px] font-semibold transition-colors hover:bg-[#F3F8EC] ${active ? "bg-[#E4F2D5] text-[#124A0A]" : "text-[#3E4D3A]"}`}
+                className={`flex min-h-11 shrink-0 items-center gap-3 rounded-[10px] px-3 text-[15px] font-semibold transition-colors hover:bg-[#F3F8EC] ${
+                  active ? "bg-[#E4F2D5] text-[#124A0A]" : "text-[#3E4D3A]"
+                }`}
               >
                 <Icon size={20} strokeWidth={1.8} aria-hidden="true" /> {label}
               </Link>

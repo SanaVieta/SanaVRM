@@ -62,7 +62,9 @@ export function Summary({
             {item.label}
           </span>
           <strong
-            className={`text-[34px] leading-tight ${item.danger ? "text-[#8A2A1B]" : "text-[#124A0A]"}`}
+            className={`text-[34px] leading-tight ${
+              item.danger ? "text-[#8A2A1B]" : "text-[#124A0A]"
+            }`}
           >
             {item.value}
           </strong>
@@ -104,7 +106,9 @@ export function Pill({
   };
   return (
     <span
-      className={`inline-flex max-w-full rounded-full px-3 py-1 text-xs font-bold whitespace-nowrap ${colors[tone]}`}
+      className={`inline-flex max-w-full rounded-full px-3 py-1 text-xs font-bold whitespace-nowrap ${
+        colors[tone]
+      }`}
     >
       {children}
     </span>
@@ -120,14 +124,15 @@ export function DataState({
   error: string;
   retry: () => void;
 }) {
-  if (loading)
+  if (loading) {
     return (
       <output className="fixed top-1/2 left-1/2 z-10 flex w-max max-w-[calc(100vw-2.5rem)] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-3 rounded-[14px] border border-[#DFE6D6] bg-white p-10 text-center text-[#4F5E4B] md:left-[calc(50%+124px)]">
         <LoaderCircle className="animate-spin" aria-hidden="true" />
         Loading…
       </output>
     );
-  if (error)
+  }
+  if (error) {
     return (
       <div
         role="alert"
@@ -137,6 +142,7 @@ export function DataState({
         <Button onClick={retry}>Try again</Button>
       </div>
     );
+  }
   return null;
 }
 
@@ -227,11 +233,9 @@ export function Pager({
           <option>25</option>
         </select>
         <span>
-          Showing{" "}
-          {count
+          Showing {count
             ? `${(current - 1) * size + 1}–${Math.min(current * size, count)}`
-            : "0"}{" "}
-          of {count} {noun}
+            : "0"} of {count} {noun}
         </span>
       </div>
       <nav
@@ -241,31 +245,34 @@ export function Pager({
         <Button
           variant="outline"
           disabled={current === 1}
-          onClick={() => setPage(current - 1)}
+          onClick={() =>
+            setPage(current - 1)}
         >
           Previous
         </Button>
         {buildPagerPageItems(current, pages).map((item) =>
-          item.kind === "ellipsis" ? (
-            <span
-              key={`ellipsis-${item.id}`}
-              aria-hidden="true"
-              className="px-1 text-[#4F5E4B]"
-            >
-              …
-            </span>
-          ) : (
-            <Button
-              key={item.page}
-              size="icon"
-              variant={current === item.page ? "default" : "outline"}
-              aria-label={`Page ${item.page}`}
-              aria-current={current === item.page ? "page" : undefined}
-              onClick={() => setPage(item.page)}
-            >
-              {item.page}
-            </Button>
-          ),
+          item.kind === "ellipsis"
+            ? (
+              <span
+                key={`ellipsis-${item.id}`}
+                aria-hidden="true"
+                className="px-1 text-[#4F5E4B]"
+              >
+                …
+              </span>
+            )
+            : (
+              <Button
+                key={item.page}
+                size="icon"
+                variant={current === item.page ? "default" : "outline"}
+                aria-label={`Page ${item.page}`}
+                aria-current={current === item.page ? "page" : undefined}
+                onClick={() => setPage(item.page)}
+              >
+                {item.page}
+              </Button>
+            )
         )}
         <Button
           variant="outline"
@@ -338,9 +345,8 @@ export function TableBody<T>({
 }) {
   return (
     <tbody>
-      {rows.map((row) => (
-        <Fragment key={getKey(row)}>{children(row)}</Fragment>
-      ))}
+      {rows.map((row) => <Fragment key={getKey(row)}>{children(row)}
+      </Fragment>)}
     </tbody>
   );
 }

@@ -10,6 +10,7 @@ description: "Work in the services +8 dirs area — 53 symbols across 17 files (
 ## When to Use
 
 Use this skill when working on files in:
+
 - ``
 - `src/app/api/customer/[id]/route.ts`
 - `src/app/api/inventory/[id]/route.ts`
@@ -30,25 +31,25 @@ Use this skill when working on files in:
 
 ## Key Files
 
-| File | Symbols |
-|------|---------|
-| `` | delete |
-| `src/app/api/customer/[id]/route.ts` | id, request, DELETE |
-| `src/app/api/inventory/[id]/route.ts` | request, id, DELETE |
-| `src/app/api/lead/[id]/route.ts` | DELETE, request, id |
-| `src/app/api/order/[id]/route.ts` | id, request, DELETE |
-| `src/app/api/outbox/[id]/route.ts` | id, DELETE, request |
-| `src/app/api/product/[id]/route.ts` | request, DELETE, id |
-| `src/lib/services/customer.services.ts` | id, deleteCustomer, repo |
-| `src/lib/services/inventory-level.services.ts` | deleteInventoryLevel, repo, id |
-| `src/lib/services/lead.services.ts` | id, deleteLead, repo |
-| `src/lib/services/note.services.ts` | id, repo, deleteNote |
-| `src/lib/services/order-item.services.ts` | id, repo, deleteOrderItem |
-| `src/lib/services/order.services.ts` | deleteOrder, id, repo |
-| `src/lib/services/outbox.services.ts` | deleteOutboxEntry, repo, id |
-| `src/lib/services/product.services.ts` | deleteProduct, repo, id |
-| `src/lib/services/service-utils.ts` | id, deleteByIdOrThrow, result, DeleteCapable, error, ... |
-| `tests/lib/crm-api.test.ts` | documentStub.removeEventListener, _type, listener |
+| File                                           | Symbols                                                  |
+| ---------------------------------------------- | -------------------------------------------------------- |
+| ``                                             | delete                                                   |
+| `src/app/api/customer/[id]/route.ts`           | id, request, DELETE                                      |
+| `src/app/api/inventory/[id]/route.ts`          | request, id, DELETE                                      |
+| `src/app/api/lead/[id]/route.ts`               | DELETE, request, id                                      |
+| `src/app/api/order/[id]/route.ts`              | id, request, DELETE                                      |
+| `src/app/api/outbox/[id]/route.ts`             | id, DELETE, request                                      |
+| `src/app/api/product/[id]/route.ts`            | request, DELETE, id                                      |
+| `src/lib/services/customer.services.ts`        | id, deleteCustomer, repo                                 |
+| `src/lib/services/inventory-level.services.ts` | deleteInventoryLevel, repo, id                           |
+| `src/lib/services/lead.services.ts`            | id, deleteLead, repo                                     |
+| `src/lib/services/note.services.ts`            | id, repo, deleteNote                                     |
+| `src/lib/services/order-item.services.ts`      | id, repo, deleteOrderItem                                |
+| `src/lib/services/order.services.ts`           | deleteOrder, id, repo                                    |
+| `src/lib/services/outbox.services.ts`          | deleteOutboxEntry, repo, id                              |
+| `src/lib/services/product.services.ts`         | deleteProduct, repo, id                                  |
+| `src/lib/services/service-utils.ts`            | id, deleteByIdOrThrow, result, DeleteCapable, error, ... |
+| `tests/lib/crm-api.test.ts`                    | documentStub.removeEventListener, _type, listener        |
 
 ## Entry Points
 
@@ -70,4 +71,7 @@ explore(operation:"context", task:"understand services +8 dirs", format:"gcx")
 relations(operation:"usages", target:{symbol:"src/app/api/lead/[id]/route.ts::DELETE"}, format:"gcx")
 ```
 
-_`format: "gcx"` returns the [GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27% fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or the Go `github.com/gortexhq/gcx-go` package decode either._
+_`format: "gcx"` returns the
+[GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27%
+fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or
+the Go `github.com/gortexhq/gcx-go` package decode either._

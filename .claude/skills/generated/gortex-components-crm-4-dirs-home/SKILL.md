@@ -10,6 +10,7 @@ description: "Work in the components/crm +4 dirs · Home area — 96 symbols acr
 ## When to Use
 
 Use this skill when working on files in:
+
 - ``
 - `src/app/error.tsx`
 - `src/app/page.tsx`
@@ -23,18 +24,18 @@ Use this skill when working on files in:
 
 ## Key Files
 
-| File | Symbols |
-|------|---------|
-| `` | map, startsWith, indexOf, from |
-| `src/app/error.tsx` | ErrorPage |
-| `src/app/page.tsx` | setImportOpen, loading, setQuery, editLead, addOpen, ... |
-| `src/components/crm/lead-dialogs.tsx` | DeleteLeadDialog, setPreviewSize, busy, setBusy, setResult, ... |
-| `src/components/crm/shared.tsx` | Pager, T, Filters, DataState, current, ... |
-| `src/components/crm/shell.tsx` | pathname, Shell |
-| `src/components/ui/button.tsx` | Button, buttonVariants |
-| `src/components/ui/dialog.tsx` | DialogPortal, DialogFooter, DialogContent, DialogHeader, DialogTitle, ... |
-| `src/components/ui/input.tsx` | Input |
-| `src/lib/crm-types.ts` | leadName, lead |
+| File                                  | Symbols                                                                   |
+| ------------------------------------- | ------------------------------------------------------------------------- |
+| ``                                    | map, startsWith, indexOf, from                                            |
+| `src/app/error.tsx`                   | ErrorPage                                                                 |
+| `src/app/page.tsx`                    | setImportOpen, loading, setQuery, editLead, addOpen, ...                  |
+| `src/components/crm/lead-dialogs.tsx` | DeleteLeadDialog, setPreviewSize, busy, setBusy, setResult, ...           |
+| `src/components/crm/shared.tsx`       | Pager, T, Filters, DataState, current, ...                                |
+| `src/components/crm/shell.tsx`        | pathname, Shell                                                           |
+| `src/components/ui/button.tsx`        | Button, buttonVariants                                                    |
+| `src/components/ui/dialog.tsx`        | DialogPortal, DialogFooter, DialogContent, DialogHeader, DialogTitle, ... |
+| `src/components/ui/input.tsx`         | Input                                                                     |
+| `src/lib/crm-types.ts`                | leadName, lead                                                            |
 
 ## Entry Points
 
@@ -61,4 +62,7 @@ explore(operation:"context", task:"understand components/crm +4 dirs · Home", f
 relations(operation:"usages", target:{symbol:"src/app/page.tsx::Home"}, format:"gcx")
 ```
 
-_`format: "gcx"` returns the [GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27% fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or the Go `github.com/gortexhq/gcx-go` package decode either._
+_`format: "gcx"` returns the
+[GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27%
+fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or
+the Go `github.com/gortexhq/gcx-go` package decode either._

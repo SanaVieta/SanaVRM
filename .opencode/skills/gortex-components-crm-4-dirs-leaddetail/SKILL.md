@@ -10,6 +10,7 @@ description: "Work in the components/crm +4 dirs · LeadDetail area — 44 symbo
 ## When to Use
 
 Use this skill when working on files in:
+
 - ``
 - `src/app/leads/[id]/page.tsx`
 - `src/components/crm/lead-detail.tsx`
@@ -20,15 +21,15 @@ Use this skill when working on files in:
 
 ## Key Files
 
-| File | Symbols |
-|------|---------|
-| `` | all, push |
-| `src/app/leads/[id]/page.tsx` | id, LeadPage |
+| File                                 | Symbols                                                                |
+| ------------------------------------ | ---------------------------------------------------------------------- |
+| ``                                   | all, push                                                              |
+| `src/app/leads/[id]/page.tsx`        | id, LeadPage                                                           |
 | `src/components/crm/lead-detail.tsx` | actionError, setNoteText, setError, setDeleteConfirmOpen, setBusy, ... |
-| `src/components/crm/shared.tsx` | Panel |
-| `src/components/ui/textarea.tsx` | Textarea |
-| `src/lib/crm-api.ts` | page, signal, path, rows, readCollection, ... |
-| `src/lib/crm-types.ts` | formatDate, value |
+| `src/components/crm/shared.tsx`      | Panel                                                                  |
+| `src/components/ui/textarea.tsx`     | Textarea                                                               |
+| `src/lib/crm-api.ts`                 | page, signal, path, rows, readCollection, ...                          |
+| `src/lib/crm-types.ts`               | formatDate, value                                                      |
 
 ## Entry Points
 
@@ -51,4 +52,7 @@ explore(operation:"context", task:"understand components/crm +4 dirs · LeadDeta
 relations(operation:"usages", target:{symbol:"src/components/crm/lead-detail.tsx::LeadDetail"}, format:"gcx")
 ```
 
-_`format: "gcx"` returns the [GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27% fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or the Go `github.com/gortexhq/gcx-go` package decode either._
+_`format: "gcx"` returns the
+[GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27%
+fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or
+the Go `github.com/gortexhq/gcx-go` package decode either._

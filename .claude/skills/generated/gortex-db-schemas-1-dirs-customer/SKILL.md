@@ -10,6 +10,7 @@ description: "Work in the db/schemas +1 dirs · Customer area — 40 symbols acr
 ## When to Use
 
 Use this skill when working on files in:
+
 - `src/lib/db/schemas/customer.schema.ts`
 - `src/lib/db/schemas/note.schema.ts`
 - `src/lib/db/schemas/order.schema.ts`
@@ -17,12 +18,12 @@ Use this skill when working on files in:
 
 ## Key Files
 
-| File | Symbols |
-|------|---------|
-| `src/lib/db/schemas/customer.schema.ts` | lifetimeValue, firstName, orders, Customer, updatedAt, ... |
-| `src/lib/db/schemas/note.schema.ts` | leadId, Note, inventoryId, customer, inventoryLevel, ... |
-| `src/lib/db/schemas/order.schema.ts` | id, shopifyOrderId, customer, updatedAt, financialStatus, ... |
-| `src/lib/services/order.services.ts` | UpdateOrderInput, CreateOrderInput, input |
+| File                                    | Symbols                                                       |
+| --------------------------------------- | ------------------------------------------------------------- |
+| `src/lib/db/schemas/customer.schema.ts` | lifetimeValue, firstName, orders, Customer, updatedAt, ...    |
+| `src/lib/db/schemas/note.schema.ts`     | leadId, Note, inventoryId, customer, inventoryLevel, ...      |
+| `src/lib/db/schemas/order.schema.ts`    | id, shopifyOrderId, customer, updatedAt, financialStatus, ... |
+| `src/lib/services/order.services.ts`    | UpdateOrderInput, CreateOrderInput, input                     |
 
 ## How to Explore
 
@@ -31,4 +32,7 @@ analyze(operation:"communities", id:"community-13")
 explore(operation:"context", task:"understand db/schemas +1 dirs · Customer", format:"gcx")
 ```
 
-_`format: "gcx"` returns the [GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27% fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or the Go `github.com/gortexhq/gcx-go` package decode either._
+_`format: "gcx"` returns the
+[GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27%
+fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or
+the Go `github.com/gortexhq/gcx-go` package decode either._

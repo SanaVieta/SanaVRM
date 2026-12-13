@@ -10,14 +10,15 @@ description: "Work in the api/lead +1 dirs area — 8 symbols across 2 files (59
 ## When to Use
 
 Use this skill when working on files in:
+
 - `src/app/api/lead/route.ts`
 - `src/lib/services/lead.services.ts`
 
 ## Key Files
 
-| File | Symbols |
-|------|---------|
-| `src/app/api/lead/route.ts` | req, POST |
+| File                                | Symbols                                                   |
+| ----------------------------------- | --------------------------------------------------------- |
+| `src/app/api/lead/route.ts`         | req, POST                                                 |
 | `src/lib/services/lead.services.ts` | createLead, repo, assertLeadLinkFields, input, input, ... |
 
 ## Connected Communities
@@ -33,4 +34,7 @@ analyze(operation:"communities", id:"community-21")
 explore(operation:"context", task:"understand api/lead +1 dirs", format:"gcx")
 ```
 
-_`format: "gcx"` returns the [GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27% fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or the Go `github.com/gortexhq/gcx-go` package decode either._
+_`format: "gcx"` returns the
+[GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27%
+fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or
+the Go `github.com/gortexhq/gcx-go` package decode either._

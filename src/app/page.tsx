@@ -26,13 +26,14 @@ import { Shell } from "@/components/crm/shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useCollection } from "@/lib/crm-api";
-import { formatDate, type LeadRecord, leadName } from "@/lib/crm-types";
+import { formatDate, leadName, type LeadRecord } from "@/lib/crm-types";
 
 const statuses = ["All", "new", "contacted", "qualified", "converted", "lost"];
 
 export default function Home() {
-  const { rows, loading, error, refresh } =
-    useCollection<LeadRecord>("/api/lead");
+  const { rows, loading, error, refresh } = useCollection<LeadRecord>(
+    "/api/lead",
+  );
   const [filter, setFilter] = useState("All");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -83,7 +84,9 @@ export default function Home() {
               },
               {
                 label: "Linked to Shopify",
-                value: `${rows.filter((row) => row.customerId).length} of ${rows.length}`,
+                value: `${
+                  rows.filter((row) => row.customerId).length
+                } of ${rows.length}`,
               },
             ]}
           />
@@ -92,10 +95,9 @@ export default function Home() {
               <Filters
                 values={statuses.map((label) => ({
                   label,
-                  count:
-                    label === "All"
-                      ? rows.length
-                      : rows.filter((row) => row.status === label).length,
+                  count: label === "All"
+                    ? rows.length
+                    : rows.filter((row) => row.status === label).length,
                 }))}
                 selected={filter}
                 onSelect={(value) => {
@@ -162,13 +164,11 @@ export default function Home() {
                       </td>
                       <td className="px-4 py-3">
                         <Pill
-                          tone={
-                            lead.status === "lost"
-                              ? "danger"
-                              : lead.status === "new"
-                                ? "neutral"
-                                : "good"
-                          }
+                          tone={lead.status === "lost"
+                            ? "danger"
+                            : lead.status === "new"
+                            ? "neutral"
+                            : "good"}
                         >
                           {lead.status}
                         </Pill>

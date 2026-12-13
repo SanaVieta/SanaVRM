@@ -10,6 +10,7 @@ description: "Work in the . +5 dirs area — 25 symbols across 8 files (74% cohe
 ## When to Use
 
 Use this skill when working on files in:
+
 - ``
 - `external-call::stdlib:papaparse`
 - `src/app/api/lead/[id]/notes/route.ts`
@@ -21,16 +22,16 @@ Use this skill when working on files in:
 
 ## Key Files
 
-| File | Symbols |
-|------|---------|
-| `` | replace, isNaN, trim, includes |
-| `external-call::stdlib:papaparse` | papaparse |
-| `src/app/api/lead/[id]/notes/route.ts` | request, POST, body, id |
-| `src/components/crm/lead-dialogs.tsx` | file, selectFile, cause |
-| `src/lib/crm-types.ts` | LeadStatus, LeadRecord |
-| `src/lib/db/data-source.ts` | postgresUsesSsl |
-| `src/lib/import-leads.ts` | firstError, text, parsed.transformHeader, parsed, ImportRow, ... |
-| `tests/lib/crm-api-import.test.ts` | row, index |
+| File                                   | Symbols                                                          |
+| -------------------------------------- | ---------------------------------------------------------------- |
+| ``                                     | replace, isNaN, trim, includes                                   |
+| `external-call::stdlib:papaparse`      | papaparse                                                        |
+| `src/app/api/lead/[id]/notes/route.ts` | request, POST, body, id                                          |
+| `src/components/crm/lead-dialogs.tsx`  | file, selectFile, cause                                          |
+| `src/lib/crm-types.ts`                 | LeadStatus, LeadRecord                                           |
+| `src/lib/db/data-source.ts`            | postgresUsesSsl                                                  |
+| `src/lib/import-leads.ts`              | firstError, text, parsed.transformHeader, parsed, ImportRow, ... |
+| `tests/lib/crm-api-import.test.ts`     | row, index                                                       |
 
 ## Entry Points
 
@@ -52,4 +53,7 @@ explore(operation:"context", task:"understand . +5 dirs", format:"gcx")
 relations(operation:"usages", target:{symbol:"src/app/api/lead/[id]/notes/route.ts::POST"}, format:"gcx")
 ```
 
-_`format: "gcx"` returns the [GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27% fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or the Go `github.com/gortexhq/gcx-go` package decode either._
+_`format: "gcx"` returns the
+[GCX1 compact wire format](../../docs/wire-format.md) — round-trippable, ~27%
+fewer tokens than JSON. Drop it for JSON output; agents using `@gortex/wire` or
+the Go `github.com/gortexhq/gcx-go` package decode either._

@@ -61,7 +61,7 @@ describe("PATCH /api/outbox/[id]", () => {
     vi.clearAllMocks();
     repo.findOne.mockResolvedValue({ id, status: "pending" });
     repo.merge.mockImplementation((target, input) =>
-      Object.assign(target, input),
+      Object.assign(target, input)
     );
     repo.save.mockImplementation(async (entity) => entity);
   });

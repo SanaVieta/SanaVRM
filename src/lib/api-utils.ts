@@ -66,10 +66,9 @@ export async function handleRequest<S extends ZodType, T>(
   try {
     let parsedBody: output<S> | undefined;
     if (validation) {
-      const rawBody =
-        typeof validation.body === "function"
-          ? await validation.body()
-          : validation.body;
+      const rawBody = typeof validation.body === "function"
+        ? await validation.body()
+        : validation.body;
       const parsed = await validation.schema.safeParseAsync(rawBody);
       if (!parsed.success) {
         throw new ApiError(400, prettifyError(parsed.error));
