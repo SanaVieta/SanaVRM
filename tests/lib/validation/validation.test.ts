@@ -55,11 +55,13 @@ describe("customerSchema", () => {
   });
 
   it("rejects a bad shopify id, email, and lifetime value", () => {
-    for (const bad of [
-      { shopifyCustomerId: "abc" },
-      { email: "nope" },
-      { lifetimeValue: "12,5" },
-    ]) {
+    for (
+      const bad of [
+        { shopifyCustomerId: "abc" },
+        { email: "nope" },
+        { lifetimeValue: "12,5" },
+      ]
+    ) {
       expect(customerSchema.safeParse({ ...customer, ...bad }).success).toBe(
         false,
       );
@@ -509,13 +511,15 @@ describe("outboxSchema", () => {
   });
 
   it("rejects unknown enums, negative attempts, and an empty key", () => {
-    for (const bad of [
-      { entity: "notes" },
-      { operation: "upsert" },
-      { status: "queued" },
-      { attempts: -1 },
-      { idempotencyKey: "" },
-    ]) {
+    for (
+      const bad of [
+        { entity: "notes" },
+        { operation: "upsert" },
+        { status: "queued" },
+        { attempts: -1 },
+        { idempotencyKey: "" },
+      ]
+    ) {
       expect(outboxSchema.safeParse({ ...row, ...bad }).success).toBe(false);
     }
   });

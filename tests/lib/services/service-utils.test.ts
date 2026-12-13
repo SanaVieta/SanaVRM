@@ -13,7 +13,7 @@ const transactionMock = vi.hoisted(() => vi.fn());
 const getDbMock = vi.hoisted(() =>
   vi.fn(async () => ({
     transaction: transactionMock,
-  })),
+  }))
 );
 
 vi.mock("@/lib/db/getDB", () => ({ getDb: getDbMock }));
@@ -24,7 +24,7 @@ describe("handleTransaction", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     transactionMock.mockImplementation(async (runInTransaction) =>
-      runInTransaction(manager),
+      runInTransaction(manager)
     );
   });
 

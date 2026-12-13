@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "gortex": {
+      "args": ["mcp"],
+      "command": "gortex"
+    },
     "shopify-dev-mcp": {
       "command": ["npx", "-y", "@shopify/dev-mcp@latest"]
     }

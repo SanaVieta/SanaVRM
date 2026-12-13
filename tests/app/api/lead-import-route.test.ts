@@ -12,7 +12,7 @@ const repo = vi.hoisted(() => ({
 vi.mock("@/lib/services/service-utils", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/services/service-utils")>()),
   handleTransaction: vi.fn(async (callback) =>
-    callback({ getRepository: () => repo }),
+    callback({ getRepository: () => repo })
   ),
 }));
 
@@ -29,7 +29,7 @@ describe("POST /api/lead/import", () => {
     repo.findOne.mockResolvedValue(null);
     repo.create.mockImplementation((value) => ({ ...value }));
     repo.merge.mockImplementation((target, value) =>
-      Object.assign(target, value),
+      Object.assign(target, value)
     );
     repo.save.mockImplementation(async (value) => value);
   });

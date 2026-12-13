@@ -33,6 +33,20 @@ export type OrderRecord = {
   createdAt: string;
 };
 
+export type CustomerRecord = {
+  id: string;
+  shopifyCustomerId: string;
+  email: string | null;
+  firstName: string | null;
+  lastName: string | null;
+  phone: string | null;
+  tags: string[] | null;
+  lifetimeValue: string | null;
+  createdAt: string;
+  updatedAt: string;
+  syncedAt: string | null;
+};
+
 export type ProductRecord = {
   id: string;
   title: string | null;
@@ -53,6 +67,15 @@ export function leadName(
 ): string {
   return (
     [lead.firstName, lead.lastName].filter(Boolean).join(" ") || "Unnamed lead"
+  );
+}
+
+export function customerName(
+  customer: Pick<CustomerRecord, "firstName" | "lastName">,
+): string {
+  return (
+    [customer.firstName, customer.lastName].filter(Boolean).join(" ") ||
+    "Unnamed customer"
   );
 }
 

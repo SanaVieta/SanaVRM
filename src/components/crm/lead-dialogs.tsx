@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { callApi, importLeadsInBatches } from "@/lib/crm-api";
-import { type LeadRecord, leadName } from "@/lib/crm-types";
+import { leadName, type LeadRecord } from "@/lib/crm-types";
 import {
   chunkImportRows,
   csvColumns,
@@ -159,10 +159,12 @@ export function ImportLeadsDialog({
   const [duplicate, setDuplicate] = useState<"skip" | "update">("skip");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [importBatch, setImportBatch] = useState<{
-    current: number;
-    total: number;
-  } | null>(null);
+  const [importBatch, setImportBatch] = useState<
+    {
+      current: number;
+      total: number;
+    } | null
+  >(null);
   const [result, setResult] = useState("");
   const [previewPage, setPreviewPage] = useState(1);
   const [previewSize, setPreviewSize] = useState(5);
@@ -290,13 +292,11 @@ export function ImportLeadsDialog({
                       </td>
                       <td className="px-4 py-3">
                         <Pill
-                          tone={
-                            row.status === "lost"
-                              ? "danger"
-                              : row.status === "new"
-                                ? "neutral"
-                                : "good"
-                          }
+                          tone={row.status === "lost"
+                            ? "danger"
+                            : row.status === "new"
+                            ? "neutral"
+                            : "good"}
                         >
                           {row.status}
                         </Pill>
@@ -358,10 +358,10 @@ export function ImportLeadsDialog({
               {busy && importBatch && importBatch.total > 1
                 ? `Importing batch ${importBatch.current} of ${importBatch.total}…`
                 : busy
-                  ? "Importing…"
-                  : batchTotal > 1
-                    ? `Import ${rows.length} leads (${batchTotal} batches)`
-                    : `Import ${rows.length} leads`}
+                ? "Importing…"
+                : batchTotal > 1
+                ? `Import ${rows.length} leads (${batchTotal} batches)`
+                : `Import ${rows.length} leads`}
             </Button>
           </div>
         </div>
@@ -536,7 +536,9 @@ export function DeleteLeadDialog({
           <DialogTitle>Delete lead</DialogTitle>
           <DialogDescription>
             {lead
-              ? `Are you sure you want to delete ${leadName(lead)}? This cannot be undone.`
+              ? `Are you sure you want to delete ${
+                leadName(lead)
+              }? This cannot be undone.`
               : "Are you sure you want to delete this lead? This cannot be undone."}
           </DialogDescription>
         </DialogHeader>
