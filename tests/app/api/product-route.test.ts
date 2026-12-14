@@ -74,12 +74,34 @@ describe("POST /api/product", () => {
   it("creates a product from the JSON body", async () => {
     const response = await POST(
       postRequest(
-        JSON.stringify({ shopifyProductId: "1", shopifyVariantId: "2" }),
+        JSON.stringify({
+          shopifyProductId: "1",
+          shopifyVariantId: "2",
+          shopifyInventoryItemId: "3",
+        }),
       ),
     );
 
     expect(response.status).toBe(201);
-    expect(await response.json()).toMatchObject({ shopifyVariantId: "2" });
+    expect(await response.json()).toMatchObject({
+      shopifyVariantId: "2",
+      shopifyInventoryItemId: "3",
+    });
+  });
+
+  it("returns 400 when shopifyInventoryItemId is not a valid Shopify id", async () => {
+    const response = await POST(
+      postRequest(
+        JSON.stringify({
+          shopifyProductId: "1",
+          shopifyVariantId: "2",
+          shopifyInventoryItemId: "not-a-bigint",
+        }),
+      ),
+    );
+
+    expect(response.status).toBe(400);
+    expect(repo.save).not.toHaveBeenCalled();
   });
 
   it("returns 400 when the shopify variant id is missing", async () => {

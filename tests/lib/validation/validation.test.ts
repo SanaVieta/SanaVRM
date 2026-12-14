@@ -352,6 +352,34 @@ describe("createProductSchema", () => {
       shopifyVariantId: "2",
     });
   });
+
+  it("accepts a valid shopifyInventoryItemId and rejects non-numeric values", () => {
+    expect(
+      createProductSchema.parse({
+        shopifyProductId: "1",
+        shopifyVariantId: "2",
+        shopifyInventoryItemId: "3",
+      }),
+    ).toEqual({
+      shopifyProductId: "1",
+      shopifyVariantId: "2",
+      shopifyInventoryItemId: "3",
+    });
+    expect(
+      createProductSchema.safeParse({
+        shopifyProductId: "1",
+        shopifyVariantId: "2",
+        shopifyInventoryItemId: null,
+      }).success,
+    ).toBe(true);
+    expect(
+      createProductSchema.safeParse({
+        shopifyProductId: "1",
+        shopifyVariantId: "2",
+        shopifyInventoryItemId: "abc",
+      }).success,
+    ).toBe(false);
+  });
 });
 
 describe("updateProductSchema", () => {
