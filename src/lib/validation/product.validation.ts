@@ -11,6 +11,7 @@ export const productSchema = z.object({
   id: uuidSchema,
   shopifyProductId: shopifyIdSchema,
   shopifyVariantId: shopifyIdSchema,
+  shopifyInventoryItemId: shopifyIdSchema.nullish(),
   title: z.string().nullish(),
   vendor: z.string().nullish(),
   productType: z.string().nullish(),
