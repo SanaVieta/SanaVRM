@@ -35,6 +35,9 @@ export class Product {
   @Column("bigint", { name: "shopify_variant_id", unique: true })
   shopifyVariantId!: string;
 
+  @Column("bigint", { name: "shopify_inventory_item_id", nullable: true })
+  shopifyInventoryItemId?: string | null;
+
   @Column("text", { nullable: true })
   title?: string | null;
 
