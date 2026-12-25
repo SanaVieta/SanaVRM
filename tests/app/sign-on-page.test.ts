@@ -9,6 +9,9 @@ vi.mock("next/font/google", () => ({
 vi.mock("next/image", () => ({
   default: (props: { src: string; alt: string }) => createElement("img", props),
 }));
+vi.mock("@/app/actions/auth", () => ({
+  handleGoogleSignOn: async () => {},
+}));
 
 async function renderPage(query: Record<string, string>) {
   const page = await SignOnPage({
