@@ -1,6 +1,6 @@
 # Decision: Authenticate and authorize CRM users with Supabase Auth, limited to Google Workspace
 
-**Status:** proposed **Date:** 2026-11-11
+**Status:** approved **Date:** 2026-11-11
 
 ## Context
 
