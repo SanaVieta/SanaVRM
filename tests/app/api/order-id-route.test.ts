@@ -61,7 +61,7 @@ describe("PATCH /api/order/[id]", () => {
     vi.clearAllMocks();
     repo.findOne.mockResolvedValue({ id, shopifyOrderId: "1" });
     repo.merge.mockImplementation((target, input) =>
-      Object.assign(target, input)
+      Object.assign(target, input),
     );
     repo.save.mockImplementation(async (entity) => entity);
   });

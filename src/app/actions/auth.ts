@@ -46,6 +46,19 @@ export async function handleGoogleSignOn() {
 }
 
 /**
+ * Signs out the user from the Supabase auth server.
+ */
+export async function handleSignOut() {
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    console.error("signOut failed", error.message);
+  }
+
+  redirect(signOnPath);
+}
+/**
  * CRM route guard: calls Auth to validate the access token (not {@code getSession}, which only
  * reads cookies and can be stale). On failure, redirects to {@link signOnPath} and never returns.
  * CRM pages and `/api/*` are gated in `src/middleware.ts`; use this in server code that must assert

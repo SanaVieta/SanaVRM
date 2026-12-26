@@ -14,15 +14,14 @@ import {
   Pill,
   Truncate,
 } from "@/components/crm/shared";
-import { Shell } from "@/components/crm/shell";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { callApi, readCollection } from "@/lib/crm-api";
 import {
   formatDate,
   formatMoney,
-  leadName,
   type LeadRecord,
+  leadName,
   type NoteRecord,
   type OrderRecord,
 } from "@/lib/crm-types";
@@ -120,7 +119,7 @@ export function LeadDetail({ id }: { id: string }) {
     (order) => lead?.customerId && order.customerId === lead.customerId,
   );
   return (
-    <Shell>
+    <>
       <Link
         href="/"
         className="mb-5 inline-block font-semibold text-[#1B6510] hover:underline"
@@ -132,9 +131,9 @@ export function LeadDetail({ id }: { id: string }) {
         <>
           <PageHeader
             title={leadName(lead)}
-            description={`${lead.status} · Created ${
-              formatDate(lead.createdAt)
-            }`}
+            description={`${lead.status} · Created ${formatDate(
+              lead.createdAt,
+            )}`}
             actions={
               <>
                 <Button
@@ -277,8 +276,7 @@ export function LeadDetail({ id }: { id: string }) {
                       required
                       maxLength={5000}
                       value={noteText}
-                      onChange={(event) =>
-                        setNoteText(event.target.value)}
+                      onChange={(event) => setNoteText(event.target.value)}
                       placeholder="Follow-ups, preferences, and context…"
                       className="min-h-24"
                     />
@@ -313,6 +311,6 @@ export function LeadDetail({ id }: { id: string }) {
         lead={lead}
         onDeleted={() => router.push("/")}
       />
-    </Shell>
+    </>
   );
 }

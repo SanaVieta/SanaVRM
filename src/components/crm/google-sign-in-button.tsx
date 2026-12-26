@@ -10,12 +10,12 @@ interface GoogleSignInButtonProps {
 export function GoogleSignInButton({ signOn }: GoogleSignInButtonProps) {
   const [pending, setPending] = useState(false);
   function handleSignOn() {
-    try{
+    try {
       setPending(true);
       void signOn();
     } catch {
     } finally {
-      setPending(false)
+      setPending(false);
     }
   }
 

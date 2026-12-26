@@ -87,7 +87,7 @@ describe("db schemas", () => {
       table.uniques.some((unique) =>
         unique.columns.some(
           (column) => column.databaseName === "shopify_customer_id",
-        )
+        ),
       ),
     ).toBe(true);
   });
@@ -150,7 +150,7 @@ describe("db schemas", () => {
       table.uniques.some((unique) =>
         unique.columns.some(
           (column) => column.databaseName === "shopify_variant_id",
-        )
+        ),
       ),
     ).toBe(true);
 
@@ -265,7 +265,7 @@ describe("db schemas", () => {
     for (const columnName of ["customer_id", "order_id", "inventory_id"]) {
       expect(
         table.indices.some((index) =>
-          index.columns.some((column) => column.databaseName === columnName)
+          index.columns.some((column) => column.databaseName === columnName),
         ),
       ).toBe(true);
     }
@@ -309,7 +309,7 @@ describe("db schemas", () => {
       table.uniques.some((unique) =>
         unique.columns.some(
           (column) => column.databaseName === "idempotency_key",
-        )
+        ),
       ),
     ).toBe(true);
     expect(table.target).toBe(Outbox);

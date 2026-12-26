@@ -46,17 +46,14 @@ describe("handleRequest", () => {
     ["PUT", 200],
     ["PATCH", 200],
     ["DELETE", 204],
-  ])(
-    "uses the %s request method to choose status %i",
-    async (method, status) => {
-      const response = await handleRequest(
-        () => ({ ok: true }),
-        createRequest(method),
-      );
+  ])("uses the %s request method to choose status %i", async (method, status) => {
+    const response = await handleRequest(
+      () => ({ ok: true }),
+      createRequest(method),
+    );
 
-      expect(response.status).toBe(status);
-    },
-  );
+    expect(response.status).toBe(status);
+  });
 
   it("returns a synchronous callback result as JSON", async () => {
     const callback = vi.fn(() => ({ items: ["one", "two"] }));
@@ -79,21 +76,15 @@ describe("handleRequest", () => {
   });
 
   it.each([
-    400,
-    404,
-    401,
-    403,
-  ])(
-    "returns the status and message of an ApiError (%i)",
-    async (statusCode) => {
-      const response = await handleRequest(async () => {
-        throw new ApiError(statusCode, "Expected failure");
-      }, createRequest());
+    400, 404, 401, 403,
+  ])("returns the status and message of an ApiError (%i)", async (statusCode) => {
+    const response = await handleRequest(async () => {
+      throw new ApiError(statusCode, "Expected failure");
+    }, createRequest());
 
-      expect(response.status).toBe(statusCode);
-      expect(await response.json()).toEqual({ error: "Expected failure" });
-    },
-  );
+    expect(response.status).toBe(statusCode);
+    expect(await response.json()).toEqual({ error: "Expected failure" });
+  });
 
   it("returns a safe error response when the callback fails", async () => {
     const error = new Error("private details");

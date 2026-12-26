@@ -24,7 +24,7 @@ const repo = vi.hoisted(() => ({
 const getDbMock = vi.hoisted(() =>
   vi.fn(async () => ({
     getRepository: vi.fn(() => repo),
-  }))
+  })),
 );
 
 vi.mock("@/lib/db/getDB", () => ({ getDb: getDbMock }));
@@ -35,7 +35,7 @@ describe("customer services", () => {
     repo.create.mockImplementation((input) => ({ id, ...input }));
     repo.save.mockImplementation(async (entity) => entity);
     repo.merge.mockImplementation((target, input) =>
-      Object.assign(target, input)
+      Object.assign(target, input),
     );
   });
 
@@ -108,26 +108,21 @@ describe("customer services", () => {
       400,
       "Referenced record does not exist",
     ],
-  ])(
-    "maps Postgres %s on update",
-    async (code, detail, statusCode, message) => {
-      repo.findOne.mockResolvedValue({ id, shopifyCustomerId: "1" });
-      repo.save.mockRejectedValue(
-        new QueryFailedError(
-          "UPDATE customers",
-          [],
-          Object.assign(new Error("constraint"), { code, detail }),
-        ),
-      );
+  ])("maps Postgres %s on update", async (code, detail, statusCode, message) => {
+    repo.findOne.mockResolvedValue({ id, shopifyCustomerId: "1" });
+    repo.save.mockRejectedValue(
+      new QueryFailedError(
+        "UPDATE customers",
+        [],
+        Object.assign(new Error("constraint"), { code, detail }),
+      ),
+    );
 
-      await expect(updateCustomer(id, { tags: ["vip"] })).rejects.toMatchObject(
-        {
-          statusCode,
-          message,
-        },
-      );
-    },
-  );
+    await expect(updateCustomer(id, { tags: ["vip"] })).rejects.toMatchObject({
+      statusCode,
+      message,
+    });
+  });
 
   it("throws 404 when updating a missing customer", async () => {
     repo.findOne.mockResolvedValue(null);
