@@ -1,6 +1,7 @@
 import { ApiError } from "next/dist/server/api-utils";
 import type { Lead } from "@/lib/db/schemas/lead.schema";
 import { shopifyAdminGraphql } from "@/lib/shopify/admin-graphql";
+import { formatE164 } from "@/lib/utils";
 
 const CUSTOMER_CREATE_MUTATION = `
   mutation customerCreate($input: CustomerInput!) {
@@ -38,11 +39,12 @@ type CustomersByEmailResult = {
 };
 
 function leadCustomerInput(lead: Lead) {
+  const phone = formatE164(lead.phone);
   return {
     email: lead.email ?? undefined,
     firstName: lead.firstName ?? undefined,
     lastName: lead.lastName ?? undefined,
-    phone: lead.phone ?? undefined,
+    phone: phone ?? undefined,
   };
 }
 
