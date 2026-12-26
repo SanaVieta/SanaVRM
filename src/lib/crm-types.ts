@@ -15,6 +15,8 @@ export type LeadRecord = {
   state: string | null;
   status: LeadStatus;
   customerId: string | null;
+  /** Set on lead detail when linked to a mirrored `customers` row. */
+  shopifyCustomerId?: string | null;
   createdAt: string;
 };
 
