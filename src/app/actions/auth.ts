@@ -48,7 +48,8 @@ export async function handleGoogleSignOn() {
 /**
  * CRM route guard: calls Auth to validate the access token (not {@code getSession}, which only
  * reads cookies and can be stale). On failure, redirects to {@link signOnPath} and never returns.
- * Use once per request in `app/(crm)/layout.tsx` (not on `/sign-on` or `/auth/callback`).
+ * CRM pages and `/api/*` are gated in `src/middleware.ts`; use this in server code that must assert
+ * a user when middleware does not run.
  *
  * @returns The signed-in user when the session is valid.
  */

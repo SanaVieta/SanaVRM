@@ -1,22 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies, headers } from "next/headers";
-/**
- * Helper function that gets the URL and key for the Supabase environment.
- * @returns {Object} - The URL and key for the Supabase environment.
- * 
- */
-function getSupabaseEnv() {
-  const url = process.env.PROJECT_URL;
-  const key = process.env.PUBLISHABLE_KEY;
-  if (!url || !key) {
-    throw new Error("Missing PROJECT_URL or PUBLISHABLE_KEY");
-  }
-  return { url, key };
-}
+import { getSupabaseEnv } from "@/lib/supabase/env";
 /**
  * Helper function that gets the site origin.
  * @returns {Promise<string>} - The site origin.
- * 
+ *
  */
 export async function getSiteOrigin(): Promise<string> {
   const configured = process.env.NEXT_PUBLIC_SITE_URL;
@@ -36,7 +24,7 @@ export async function getSiteOrigin(): Promise<string> {
 /**
  * Creates the Supabase server client.
  * @returns {Promise<SupabaseClient>} - The Supabase server client.
- * 
+ *
  */
 export async function createSupabaseServerClient() {
   const { url, key } = getSupabaseEnv();
