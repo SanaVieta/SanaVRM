@@ -13,12 +13,11 @@ import {
   TableHeader,
   Truncate,
 } from "@/components/crm/shared";
-import { Shell } from "@/components/crm/shell";
 import { Input } from "@/components/ui/input";
 import { useCollection } from "@/lib/crm-api";
 import {
-  customerName,
   type CustomerRecord,
+  customerName,
   formatDate,
   formatMoney,
 } from "@/lib/crm-types";
@@ -26,9 +25,8 @@ import {
 const filters = ["All", "With orders", "No orders"];
 
 export default function CustomersPage() {
-  const { rows, loading, error, refresh } = useCollection<CustomerRecord>(
-    "/api/customer",
-  );
+  const { rows, loading, error, refresh } =
+    useCollection<CustomerRecord>("/api/customer");
   const [filter, setFilter] = useState("All");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -54,7 +52,7 @@ export default function CustomersPage() {
   );
   const current = Math.min(page, Math.max(1, Math.ceil(matches.length / size)));
   return (
-    <Shell>
+    <>
       <PageHeader
         title="Customers"
         description="Read-only mirror of your Shopify customers. Edit customer details in Shopify Admin."
@@ -89,11 +87,12 @@ export default function CustomersPage() {
               <Filters
                 values={filters.map((label) => ({
                   label,
-                  count: label === "All"
-                    ? rows.length
-                    : label === "With orders"
-                    ? rows.filter(hasOrders).length
-                    : rows.filter((row) => !hasOrders(row)).length,
+                  count:
+                    label === "All"
+                      ? rows.length
+                      : label === "With orders"
+                        ? rows.filter(hasOrders).length
+                        : rows.filter((row) => !hasOrders(row)).length,
                 }))}
                 selected={filter}
                 onSelect={(value) => {
@@ -185,6 +184,6 @@ export default function CustomersPage() {
           </Panel>
         </>
       )}
-    </Shell>
+    </>
   );
 }

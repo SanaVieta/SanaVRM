@@ -14,15 +14,13 @@ import {
   TableHeader,
   Truncate,
 } from "@/components/crm/shared";
-import { Shell } from "@/components/crm/shell";
 import { Input } from "@/components/ui/input";
 import { useCollection } from "@/lib/crm-api";
 import { formatDate, formatMoney, type OrderRecord } from "@/lib/crm-types";
 
 export default function OrdersPage() {
-  const { rows, loading, error, refresh } = useCollection<OrderRecord>(
-    "/api/order",
-  );
+  const { rows, loading, error, refresh } =
+    useCollection<OrderRecord>("/api/order");
   const [filter, setFilter] = useState("All");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -45,7 +43,7 @@ export default function OrdersPage() {
   );
   const current = Math.min(page, Math.max(1, Math.ceil(matches.length / size)));
   return (
-    <Shell>
+    <>
       <PageHeader
         title="Orders"
         description="Read-only mirror of your Shopify orders. Change order status in Shopify Admin."
@@ -142,18 +140,22 @@ export default function OrdersPage() {
                       </td>
                       <td className="px-5 py-3">
                         <Pill
-                          tone={order.financialStatus === "paid"
-                            ? "good"
-                            : "warning"}
+                          tone={
+                            order.financialStatus === "paid"
+                              ? "good"
+                              : "warning"
+                          }
                         >
                           {order.financialStatus ?? "Unknown"}
                         </Pill>
                       </td>
                       <td className="px-5 py-3">
                         <Pill
-                          tone={order.fulfillmentStatus === "fulfilled"
-                            ? "good"
-                            : "warning"}
+                          tone={
+                            order.fulfillmentStatus === "fulfilled"
+                              ? "good"
+                              : "warning"
+                          }
                         >
                           {order.fulfillmentStatus ?? "Unfulfilled"}
                         </Pill>
@@ -187,6 +189,6 @@ export default function OrdersPage() {
           </Panel>
         </>
       )}
-    </Shell>
+    </>
   );
 }

@@ -27,7 +27,7 @@ export const AppDataSource = new DataSource({
   migrations: [`${__dirname}/migrations/**/*{.js,.ts}`],
   ssl: postgresUsesSsl()
     ? {
-      rejectUnauthorized: false,
-    }
+        rejectUnauthorized: false,
+      }
     : undefined,
 });

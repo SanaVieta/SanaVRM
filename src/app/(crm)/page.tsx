@@ -22,18 +22,16 @@ import {
   TableHeader,
   Truncate,
 } from "@/components/crm/shared";
-import { Shell } from "@/components/crm/shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useCollection } from "@/lib/crm-api";
-import { formatDate, leadName, type LeadRecord } from "@/lib/crm-types";
+import { formatDate, type LeadRecord, leadName } from "@/lib/crm-types";
 
 const statuses = ["All", "new", "contacted", "qualified", "converted", "lost"];
 
 export default function Home() {
-  const { rows, loading, error, refresh } = useCollection<LeadRecord>(
-    "/api/lead",
-  );
+  const { rows, loading, error, refresh } =
+    useCollection<LeadRecord>("/api/lead");
   const [filter, setFilter] = useState("All");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -54,7 +52,7 @@ export default function Home() {
   const current = Math.min(page, Math.max(1, Math.ceil(matches.length / size)));
   const visible = matches.slice((current - 1) * size, current * size);
   return (
-    <Shell>
+    <>
       <PageHeader
         title="Leads"
         description="Your customer master list. A lead links to a Shopify customer once they've been reached out to."
@@ -95,9 +93,10 @@ export default function Home() {
               <Filters
                 values={statuses.map((label) => ({
                   label,
-                  count: label === "All"
-                    ? rows.length
-                    : rows.filter((row) => row.status === label).length,
+                  count:
+                    label === "All"
+                      ? rows.length
+                      : rows.filter((row) => row.status === label).length,
                 }))}
                 selected={filter}
                 onSelect={(value) => {
@@ -164,11 +163,13 @@ export default function Home() {
                       </td>
                       <td className="px-4 py-3">
                         <Pill
-                          tone={lead.status === "lost"
-                            ? "danger"
-                            : lead.status === "new"
-                            ? "neutral"
-                            : "good"}
+                          tone={
+                            lead.status === "lost"
+                              ? "danger"
+                              : lead.status === "new"
+                                ? "neutral"
+                                : "good"
+                          }
                         >
                           {lead.status}
                         </Pill>
@@ -249,6 +250,6 @@ export default function Home() {
         lead={deleteLead}
         onDeleted={refresh}
       />
-    </Shell>
+    </>
   );
 }

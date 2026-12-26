@@ -8,7 +8,7 @@ const retryDelayMs = 10000;
 let initializing: Promise<DataSource> | undefined;
 
 async function connectWithRetry(): Promise<DataSource> {
-  for (let attempt = 0;; attempt++) {
+  for (let attempt = 0; ; attempt++) {
     try {
       return await AppDataSource.initialize();
     } catch (error) {

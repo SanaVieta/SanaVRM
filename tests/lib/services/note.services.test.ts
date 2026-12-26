@@ -23,7 +23,7 @@ describe("note services", () => {
     repo.create.mockImplementation((input) => ({ id, ...input }));
     repo.save.mockImplementation(async (entity) => entity);
     repo.merge.mockImplementation((target, input) =>
-      Object.assign(target, input)
+      Object.assign(target, input),
     );
   });
 

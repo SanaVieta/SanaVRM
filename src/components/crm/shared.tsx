@@ -233,9 +233,11 @@ export function Pager({
           <option>25</option>
         </select>
         <span>
-          Showing {count
+          Showing{" "}
+          {count
             ? `${(current - 1) * size + 1}–${Math.min(current * size, count)}`
-            : "0"} of {count} {noun}
+            : "0"}{" "}
+          of {count} {noun}
         </span>
       </div>
       <nav
@@ -245,34 +247,31 @@ export function Pager({
         <Button
           variant="outline"
           disabled={current === 1}
-          onClick={() =>
-            setPage(current - 1)}
+          onClick={() => setPage(current - 1)}
         >
           Previous
         </Button>
         {buildPagerPageItems(current, pages).map((item) =>
-          item.kind === "ellipsis"
-            ? (
-              <span
-                key={`ellipsis-${item.id}`}
-                aria-hidden="true"
-                className="px-1 text-[#4F5E4B]"
-              >
-                …
-              </span>
-            )
-            : (
-              <Button
-                key={item.page}
-                size="icon"
-                variant={current === item.page ? "default" : "outline"}
-                aria-label={`Page ${item.page}`}
-                aria-current={current === item.page ? "page" : undefined}
-                onClick={() => setPage(item.page)}
-              >
-                {item.page}
-              </Button>
-            )
+          item.kind === "ellipsis" ? (
+            <span
+              key={`ellipsis-${item.id}`}
+              aria-hidden="true"
+              className="px-1 text-[#4F5E4B]"
+            >
+              …
+            </span>
+          ) : (
+            <Button
+              key={item.page}
+              size="icon"
+              variant={current === item.page ? "default" : "outline"}
+              aria-label={`Page ${item.page}`}
+              aria-current={current === item.page ? "page" : undefined}
+              onClick={() => setPage(item.page)}
+            >
+              {item.page}
+            </Button>
+          ),
         )}
         <Button
           variant="outline"
@@ -345,8 +344,9 @@ export function TableBody<T>({
 }) {
   return (
     <tbody>
-      {rows.map((row) => <Fragment key={getKey(row)}>{children(row)}
-      </Fragment>)}
+      {rows.map((row) => (
+        <Fragment key={getKey(row)}>{children(row)}</Fragment>
+      ))}
     </tbody>
   );
 }

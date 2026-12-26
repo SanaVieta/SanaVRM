@@ -24,9 +24,8 @@ export type LeadImportResult = {
  */
 export async function callApi<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, { cache: "no-store", ...init });
-  const result: unknown = response.status === 204
-    ? undefined
-    : await response.json();
+  const result: unknown =
+    response.status === 204 ? undefined : await response.json();
   if (!response.ok) {
     throw new Error(
       typeof result === "object" &&
@@ -80,7 +79,7 @@ export async function readCollection<T>(
   signal?: AbortSignal,
 ): Promise<T[]> {
   const rows: T[] = [];
-  for (let offset = 0;; offset += 100) {
+  for (let offset = 0; ; offset += 100) {
     const page = await callApi<{ data: T[]; total: number }>(
       `${path}?limit=100&offset=${offset}`,
       { signal },

@@ -1,9 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies, headers } from "next/headers";
+
 /**
  * Helper function that gets the URL and key for the Supabase environment.
  * @returns {Object} - The URL and key for the Supabase environment.
- * 
+ *
  */
 function getSupabaseEnv() {
   const url = process.env.PROJECT_URL;
@@ -16,7 +17,7 @@ function getSupabaseEnv() {
 /**
  * Helper function that gets the site origin.
  * @returns {Promise<string>} - The site origin.
- * 
+ *
  */
 export async function getSiteOrigin(): Promise<string> {
   const configured = process.env.NEXT_PUBLIC_SITE_URL;
@@ -36,7 +37,7 @@ export async function getSiteOrigin(): Promise<string> {
 /**
  * Creates the Supabase server client.
  * @returns {Promise<SupabaseClient>} - The Supabase server client.
- * 
+ *
  */
 export async function createSupabaseServerClient() {
   const { url, key } = getSupabaseEnv();

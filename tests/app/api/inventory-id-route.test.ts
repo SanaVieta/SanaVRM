@@ -61,7 +61,7 @@ describe("PATCH /api/inventory/[id]", () => {
     vi.clearAllMocks();
     repo.findOne.mockResolvedValue({ id, available: 5 });
     repo.merge.mockImplementation((target, input) =>
-      Object.assign(target, input)
+      Object.assign(target, input),
     );
     repo.save.mockImplementation(async (entity) => entity);
   });
