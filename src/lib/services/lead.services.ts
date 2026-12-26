@@ -53,10 +53,20 @@ export async function listLeads(
   return findPaginated(repo, pagination);
 }
 
-export async function getLeadById(id: string): Promise<Lead> {
+export type LeadDetail = Lead & { shopifyCustomerId: string | null };
+
+export async function getLeadById(id: string): Promise<LeadDetail> {
   const repo = await getEntityRepository(LeadEntity);
-  const lead = await repo.findOne({ where: { id } });
-  return requireEntity(lead, resourceName);
+  const lead = await repo.findOne({
+    where: { id },
+    relations: { customer: true },
+  });
+  const entity = requireEntity(lead, resourceName);
+  const { customer, ...rest } = entity;
+  return {
+    ...rest,
+    shopifyCustomerId: customer?.shopifyCustomerId ?? null,
+  };
 }
 
 export async function createLead(input: CreateLeadInput): Promise<Lead> {
