@@ -7,6 +7,14 @@ const id = "3f2b8c1e-9a4d-4e5f-8b6a-1c2d3e4f5a6b";
 const customerId = "7a1c9e2d-5b3f-4a8c-9d0e-2f3a4b5c6d7e";
 const now = new Date();
 
+const linkLeadOnConversion = vi.hoisted(() => vi.fn());
+
+vi.mock("@/lib/services/lead-conversion", () => ({
+  isBecomingConverted: (prev: string, next: string) =>
+    next === "converted" && prev !== "converted",
+  linkLeadOnConversion,
+}));
+
 function uniqueViolation(column: string) {
   return new QueryFailedError(
     "UPDATE leads",
@@ -34,6 +42,11 @@ vi.mock("@/lib/db/getDB", () => ({
 describe("lead services", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    linkLeadOnConversion.mockResolvedValue({
+      customerId,
+      linkedAt: now,
+      linkSource: "conversion",
+    });
     repo.create.mockImplementation((input) => ({
       id,
       status: "new",
@@ -100,6 +113,25 @@ describe("lead services", () => {
       statusCode: 409,
       message: "Customer is already linked to another lead",
     });
+  });
+
+  it("links via Shopify when status becomes converted", async () => {
+    repo.findOne.mockResolvedValue({
+      id,
+      status: "qualified",
+      email: "ada@example.com",
+      customerId: null,
+      linkedAt: null,
+    });
+
+    await expect(
+      updateLead(id, { status: "converted" }),
+    ).resolves.toMatchObject({
+      status: "converted",
+      customerId,
+      linkSource: "conversion",
+    });
+    expect(linkLeadOnConversion).toHaveBeenCalled();
   });
 
   it("rethrows save failures that are not unique violations", async () => {

@@ -86,7 +86,7 @@ export class Lead {
   @Column("timestamptz", { name: "linked_at", nullable: true })
   linkedAt?: Date | null;
 
-  // `auto_email` | `manual` | `unlinked`. Null = never evaluated/linked.
+  // `auto_email` | `manual` | `unlinked` | `conversion`. Null = never evaluated/linked.
   @Column("text", { name: "link_source", nullable: true })
   linkSource?: string | null;
 

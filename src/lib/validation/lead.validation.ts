@@ -4,7 +4,12 @@ import { MAX_IMPORT_ROWS } from "@/lib/lead-import-limits";
 import { uuidSchema } from "@/lib/validation/common";
 import { idParamSchema } from "@/lib/validation/param.validation";
 
-export const LINK_SOURCES = ["auto_email", "manual", "unlinked"] as const;
+export const LINK_SOURCES = [
+  "auto_email",
+  "manual",
+  "unlinked",
+  "conversion",
+] as const;
 
 const leadBaseSchema = z.object({
   id: uuidSchema,
