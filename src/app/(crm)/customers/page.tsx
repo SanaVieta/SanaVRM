@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
   DataState,
@@ -21,6 +22,7 @@ import {
   formatDate,
   formatMoney,
 } from "@/lib/crm-types";
+import { crmCustomerDetailHref } from "@/lib/shopify-admin-links";
 
 const filters = ["All", "With orders", "No orders"];
 
@@ -137,7 +139,12 @@ export default function CustomersPage() {
                   {(customer) => (
                     <tr className="border-t border-[#E8EEE0] hover:bg-[#F3F8EC]">
                       <td className="max-w-[240px] px-4 py-3 font-semibold text-[#124A0A]">
-                        <Truncate>{customerName(customer)}</Truncate>
+                        <Link
+                          href={crmCustomerDetailHref(customer.id)}
+                          className="block text-[#1B6510] underline"
+                        >
+                          <Truncate>{customerName(customer)}</Truncate>
+                        </Link>
                       </td>
                       <td className="max-w-[260px] px-4 py-3">
                         <Truncate>{customer.email || "—"}</Truncate>
