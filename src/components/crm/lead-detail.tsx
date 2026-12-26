@@ -25,6 +25,10 @@ import {
   type NoteRecord,
   type OrderRecord,
 } from "@/lib/crm-types";
+import {
+  crmCustomerDetailHref,
+  shopifyAdminCustomerUrl,
+} from "@/lib/shopify-admin-links";
 
 function NoteItem({ note }: { note: NoteRecord }) {
   const [expanded, setExpanded] = useState(false);
@@ -74,7 +78,9 @@ export function LeadDetail({ id }: { id: string }) {
     void (async () => {
       try {
         const [leadData, noteData, orderData] = await Promise.all([
-          callApi<LeadRecord>(`/api/lead/${id}`, { signal: controller.signal }),
+          callApi<LeadRecord>(`/api/lead/${id}`, {
+            signal: controller.signal,
+          }),
           callApi<NoteRecord[]>(`/api/lead/${id}/notes`, {
             signal: controller.signal,
           }),
@@ -118,6 +124,10 @@ export function LeadDetail({ id }: { id: string }) {
   const customerOrders = orders.filter(
     (order) => lead?.customerId && order.customerId === lead.customerId,
   );
+  const shopifyAdminUrl =
+    lead?.shopifyCustomerId != null
+      ? shopifyAdminCustomerUrl(lead.shopifyCustomerId)
+      : null;
   return (
     <>
       <Link
@@ -196,15 +206,43 @@ export function LeadDetail({ id }: { id: string }) {
                 <h2 className="border-b border-[#DFE6D6] px-5 py-4 text-lg font-bold text-[#124A0A]">
                   Shopify customer
                 </h2>
-                <div className="space-y-2 p-5">
+                <div className="space-y-3 p-5">
                   <Pill tone={lead.customerId ? "good" : "neutral"}>
                     {lead.customerId ? "Customer" : "Not linked"}
                   </Pill>
-                  <p className="break-all text-sm text-[#4F5E4B]">
-                    {lead.customerId
-                      ? `Customer ID ${lead.customerId}`
-                      : "This lead isn't linked to a Shopify customer yet."}
-                  </p>
+                  {lead.customerId ? (
+                    <ul className="space-y-2 text-sm font-semibold">
+                      <li>
+                        <Link
+                          href={crmCustomerDetailHref(lead.customerId)}
+                          className="text-[#1B6510] hover:underline"
+                        >
+                          View customer in CRM
+                        </Link>
+                      </li>
+                      {shopifyAdminUrl ? (
+                        <li>
+                          <a
+                            href={shopifyAdminUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[#1B6510] hover:underline"
+                          >
+                            Open in Shopify Admin
+                          </a>
+                        </li>
+                      ) : lead.shopifyCustomerId ? (
+                        <li className="text-[#4F5E4B]">
+                          Shopify Admin link unavailable (set
+                          SHOPIFY_SHOP_DOMAIN)
+                        </li>
+                      ) : null}
+                    </ul>
+                  ) : (
+                    <p className="text-sm text-[#4F5E4B]">
+                      This lead isn&apos;t linked to a Shopify customer yet.
+                    </p>
+                  )}
                 </div>
               </Panel>
               <Panel label="Shopify orders">
