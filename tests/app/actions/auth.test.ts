@@ -2,10 +2,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const {
   signInWithOAuthMock,
+  getUserMock,
   createSupabaseServerClientMock,
   getSiteOriginMock,
 } = vi.hoisted(() => ({
   signInWithOAuthMock: vi.fn(),
+  getUserMock: vi.fn(),
   createSupabaseServerClientMock: vi.fn(),
   getSiteOriginMock: vi.fn(),
 }));
@@ -30,7 +32,7 @@ describe("handleGoogleSignOn", () => {
     vi.clearAllMocks();
     vi.unstubAllEnvs();
     createSupabaseServerClientMock.mockResolvedValue({
-      auth: { signInWithOAuth: signInWithOAuthMock },
+      auth: { signInWithOAuth: signInWithOAuthMock, getUser: getUserMock },
     });
     getSiteOriginMock.mockResolvedValue("http://localhost:3000");
   });
@@ -86,5 +88,50 @@ describe("handleGoogleSignOn", () => {
     await expect(handleGoogleSignOn()).rejects.toThrow(
       "REDIRECT:/sign-on?error=auth",
     );
+  });
+});
+
+describe("verifySession", () => {
+  const sampleUser = {
+    id: "user-1",
+    email: "staff@sanavieta.com",
+    app_metadata: {},
+    user_metadata: {},
+    aud: "authenticated",
+    created_at: "2026-01-01T00:00:00.000Z",
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    createSupabaseServerClientMock.mockResolvedValue({
+      auth: { signInWithOAuth: signInWithOAuthMock, getUser: getUserMock },
+    });
+  });
+
+  it("returns the user when the session is valid", async () => {
+    getUserMock.mockResolvedValue({ data: { user: sampleUser }, error: null });
+
+    const { verifySession } = await import("@/app/actions/auth");
+    await expect(verifySession()).resolves.toEqual(sampleUser);
+    expect(redirectMock).not.toHaveBeenCalled();
+  });
+
+  it("redirects to sign-on when there is no user", async () => {
+    getUserMock.mockResolvedValue({ data: { user: null }, error: null });
+
+    const { verifySession } = await import("@/app/actions/auth");
+
+    await expect(verifySession()).rejects.toThrow("REDIRECT:/sign-on");
+  });
+
+  it("redirects to sign-on when getUser reports an error", async () => {
+    getUserMock.mockResolvedValue({
+      data: { user: null },
+      error: { message: "JWT expired" },
+    });
+
+    const { verifySession } = await import("@/app/actions/auth");
+
+    await expect(verifySession()).rejects.toThrow("REDIRECT:/sign-on");
   });
 });

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { handleGoogleSignOn } from "@/app/actions/auth";
 import { GoogleSignInButton } from "@/components/crm/google-sign-in-button";
-
 export const metadata: Metadata = {
   title: "Sign in · SanaVieta CRM",
 };
@@ -10,7 +10,6 @@ export default async function SignOnPage({
   searchParams,
 }: PageProps<"/sign-on">) {
   const { error } = await searchParams;
-
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-8 px-5 py-8">
       <div className="flex items-center gap-0.5 text-[34px] font-bold tracking-[-.065em] text-[#1B6510]">
@@ -35,7 +34,7 @@ export default async function SignOnPage({
             account and try again.
           </p>
         )}
-        <GoogleSignInButton />
+        <GoogleSignInButton signOn={handleGoogleSignOn} />
         <p className="text-sm text-[#4F5E4B]">
           Access is limited to SanaVieta staff. Can't sign in? Ask your
           Workspace admin.
