@@ -311,9 +311,15 @@ export function Filters({
   );
 }
 
-export function Table({ children }: { children: ReactNode }) {
+export function Table({
+  children,
+  className = "min-w-[800px]",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <table className="w-full min-w-[800px] text-left text-[15px]">
+    <table className={`w-full text-left text-[15px] ${className}`}>
       {children}
     </table>
   );
